@@ -1,55 +1,20 @@
-function toggleMenu(){
-
-    document
-    .getElementById('sidebar')
-    .classList
-    .toggle('active');
-
-    const overlay =
-    document.getElementById('overlay');
-
-    if(
-        document
-        .getElementById('sidebar')
-        .classList
-        .contains('active')
-    ){
-        overlay.style.display='block';
-    }
-    else{
-        overlay.style.display='none';
-    }
-
-}
-
-function openModal(id){
-
-    document
-    .getElementById(id)
-    .style.display='block';
-
-}
-
-function closeModal(id){
-
-    document
-    .getElementById(id)
-    .style.display='none';
-
-}
-
-window.onclick=function(event){
-
-    document
-    .querySelectorAll('.modal')
-    .forEach(function(modal){
-
-        if(event.target===modal){
-
-            modal.style.display='none';
-
-        }
-
-    });
-
-}
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const body=document.body, nav=$('#navbar'), side=$('#sidebar'), overlay=$('#overlay'), menu=$('#menuToggle');
+function setMenu(open){side.classList.toggle('open',open);overlay.classList.toggle('open',open);body.classList.toggle('no-scroll',open);menu.setAttribute('aria-expanded',String(open));}
+menu.addEventListener('click',()=>setMenu(!side.classList.contains('open')));$('#menuClose').addEventListener('click',()=>setMenu(false));overlay.addEventListener('click',()=>setMenu(false));$$('#sidebar a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');reveal.unobserve(e.target)}}),{threshold:.13});$$('.reveal,.reveal-left,.reveal-right').forEach(el=>reveal.observe(el));
+const counters=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,target=+el.dataset.count,suffix=el.dataset.suffix||'';if(target>100){el.textContent=target+suffix}else{let n=0;const t=setInterval(()=>{n++;el.textContent=n+suffix;if(n>=target)clearInterval(t)},70)}counters.unobserve(el)}),{threshold:.5});$$('[data-count]').forEach(el=>counters.observe(el));
+const roles=['business applications.','enterprise systems.','database solutions.','workflow automation.'];let ri=0,ci=0,deleting=false;const typeEl=$('#typeText');function type(){const word=roles[ri];typeEl.textContent=deleting?word.slice(0,--ci):word.slice(0,++ci);let delay=deleting?35:65;if(!deleting&&ci===word.length){deleting=true;delay=1500}else if(deleting&&ci===0){deleting=false;ri=(ri+1)%roles.length;delay=300}setTimeout(type,delay)}setTimeout(type,900);
+const projects=[
+{id:'etds',short:'ETDS',num:'01',type:'ENTERPRISE SYSTEM',title:'Employee Ticket Distribution System',desc:'A business application focused on employee ticket distribution and structured operational processing.',tags:['Laravel','SQL Server']},
+{id:'edps',short:'EDPS',num:'02',type:'DATA PROCESSING',title:'Employee Data Processing System',desc:'An employee data processing solution integrating desktop development, SQL Server and IBM AS400 data.',tags:['VB.NET','SQL Server','IBM AS400']},
+{id:'miswia',short:'MIS-WIA',num:'03',type:'DOCUMENT MANAGEMENT',title:'MIS Work Instruction Archives',desc:'A document management solution designed to organize and provide access to MIS work instruction archives.',tags:['Document Management','Archive','Workflow']},
+{id:'lbms',short:'LBMS',num:'04',type:'MONITORING SYSTEM',title:'Line Barcode Monitoring System',desc:'A monitoring application supporting barcode-related line operations using web development and IBM AS400 integration.',tags:['CodeIgniter 4','IBM AS400']},
+{id:'oars',short:'OARS',num:'05',type:'REPORTING SYSTEM',title:'Overtime Analysis Report System',desc:'A reporting system focused on overtime information, analysis and easier review of operational data.',tags:['Reporting','Analysis']},
+{id:'eams',short:'EAMS',num:'06',type:'ATTENDANCE SYSTEM',title:'Employee Attendance Monitoring System',desc:'An application for monitoring employee attendance information and supporting attendance-related reporting.',tags:['Attendance','Monitoring']}
+];
+let activeProject=0;const modal=$('#projectModal');function renderModal(index){activeProject=(index+projects.length)%projects.length;const p=projects[activeProject];$('#modalNumber').textContent=p.num;$('#modalShort').textContent=p.short;$('#modalType').textContent=p.type;$('#modalTitle').textContent=p.title;$('#modalDescription').textContent=p.desc;$('#modalTags').innerHTML=p.tags.map(t=>`<span>${t}</span>`).join('')}
+function openModal(id){renderModal(projects.findIndex(p=>p.id===id));modal.classList.add('open');modal.setAttribute('aria-hidden','false');body.classList.add('no-scroll');setTimeout(()=>$('#modalClose').focus(),50)}function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');body.classList.remove('no-scroll')}
+$$('.project-open').forEach(b=>b.addEventListener('click',()=>openModal(b.dataset.modal)));$('#modalClose').addEventListener('click',closeModal);$('#modalPrev').addEventListener('click',()=>renderModal(activeProject-1));$('#modalNext').addEventListener('click',()=>renderModal(activeProject+1));modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();setMenu(false)}if(modal.classList.contains('open')&&e.key==='ArrowLeft')renderModal(activeProject-1);if(modal.classList.contains('open')&&e.key==='ArrowRight')renderModal(activeProject+1)});
+const sections=$$('main section[id]'),links=$$('#sidebar a[href^="#"]');function onScroll(){const y=scrollY;nav.classList.toggle('scrolled',y>20);$('#progress').style.width=((y/(document.documentElement.scrollHeight-innerHeight))*100)+'%';let current='home';sections.forEach(s=>{if(y>=s.offsetTop-170)current=s.id});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current))}addEventListener('scroll',onScroll,{passive:true});onScroll();
