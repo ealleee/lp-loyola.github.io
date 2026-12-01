@@ -3,586 +3,285 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Leanne France P. Loyola | Portfolio</title>
 
+<link rel="stylesheet" href="style.css">
+
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-    font-family:'Inter',sans-serif;
-    background:#fff7fb;
-    color:#2d1b2e;
-}
-
-.navbar{
-    position:fixed;
-    width:100%;
-    top:0;
-    background:rgba(255,255,255,.95);
-    backdrop-filter:blur(10px);
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:18px 10%;
-    z-index:1000;
-    box-shadow:0 2px 15px rgba(0,0,0,.08);
-}
-
-.logo{
-    font-weight:800;
-    color:#be185d;
-}
-
-.navbar ul{
-    display:flex;
-    gap:20px;
-    list-style:none;
-}
-
-.navbar a{
-    text-decoration:none;
-    color:#444;
-    font-weight:600;
-}
-
-.hero{
-    min-height:100vh;
-    padding:120px 10%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    background:linear-gradient(
-    135deg,
-    #fff7fb,
-    #fce7f3,
-    #f9a8d4
-    );
-}
-
-.hero-content{
-    max-width:900px;
-}
-
-.hero h1{
-    font-size:4rem;
-    margin-bottom:20px;
-}
-
-.accent{
-    color:#be185d;
-}
-
-.subtitle{
-    font-size:1.4rem;
-    margin-bottom:20px;
-    color:#6b214f;
-}
-
-.hero-text{
-    line-height:1.8;
-    font-size:1.1rem;
-}
-
-.btn{
-    display:inline-block;
-    margin-top:30px;
-    padding:14px 28px;
-    border-radius:50px;
-    text-decoration:none;
-    color:white;
-    background:#db2777;
-    margin-right:10px;
-    font-weight:600;
-}
-
-.btn:hover{
-    background:#be185d;
-}
-
-section{
-    padding:90px 10%;
-}
-
-h2{
-    color:#be185d;
-    margin-bottom:30px;
-    font-size:2rem;
-}
-
-.card{
-    background:white;
-    border-radius:20px;
-    padding:25px;
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
-    margin-bottom:20px;
-}
-
-.skills{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-}
-
-.skills span{
-    background:#fbcfe8;
-    color:#9d174d;
-    padding:10px 16px;
-    border-radius:40px;
-    font-weight:600;
-}
-
-.project-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:20px;
-}
-
-.project{
-    background:white;
-    border-radius:20px;
-    padding:25px;
-    box-shadow:0 10px 25px rgba(0,0,0,.08);
-}
-
-.project h3{
-    color:#be185d;
-}
-
-.project button{
-    margin-top:15px;
-    border:none;
-    padding:12px 20px;
-    background:#db2777;
-    color:white;
-    border-radius:10px;
-    cursor:pointer;
-}
-
-.modal{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.75);
-    z-index:2000;
-    overflow:auto;
-    padding:30px;
-}
-
-.modal-content{
-    background:white;
-    max-width:900px;
-    margin:auto;
-    border-radius:20px;
-    padding:30px;
-}
-
-.close{
-    float:right;
-    font-size:30px;
-    cursor:pointer;
-}
-
-.timeline{
-    border-left:4px solid #ec4899;
-    padding-left:25px;
-}
-
-.timeline-item{
-    margin-bottom:30px;
-}
-
-.contact p{
-    margin-bottom:10px;
-}
-
-.footer{
-    padding:40px;
-    text-align:center;
-    background:#831843;
-    color:white;
-}
-
-@media(max-width:768px){
-
-.hero h1{
-    font-size:2.5rem;
-}
-
-.navbar{
-    flex-direction:column;
-    gap:10px;
-}
-
-.navbar ul{
-    flex-wrap:wrap;
-    justify-content:center;
-}
-
-}
-
-</style>
 </head>
 
 <body>
 
-<nav class="navbar">
-<div class="logo">L. P. LOYOLA</div>
+<header class="navbar">
 
-<ul>
-<li><a href="#about">About</a></li>
-<li><a href="#skills">Skills</a></li>
-<li><a href="#projects">Projects</a></li>
-<li><a href="#experience">Experience</a></li>
-<li><a href="#education">Education</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-</nav>
+    <div class="logo">
+        L. P. LOYOLA
+    </div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">
+        ☰
+    </div>
+
+    <nav id="sidebar">
+
+        <div class="sidebar-header">
+
+            <h3>L. P. LOYOLA</h3>
+
+            <span onclick="toggleMenu()">
+                ✕
+            </span>
+
+        </div>
+
+        <a href="#about" onclick="toggleMenu()">About</a>
+        <a href="#skills" onclick="toggleMenu()">Skills</a>
+        <a href="#projects" onclick="toggleMenu()">Projects</a>
+        <a href="#experience" onclick="toggleMenu()">Experience</a>
+        <a href="#education" onclick="toggleMenu()">Education</a>
+        <a href="#contact" onclick="toggleMenu()">Contact</a>
+
+    </nav>
+
+</header>
 
 <section class="hero">
 
-<div class="hero-content">
+    <div class="hero-content">
 
-<h1>
-Leanne France
-<span class="accent">Pasco Loyola</span>
-</h1>
+        <h1>
+            Leanne France
+            <span>Pasco Loyola</span>
+        </h1>
 
-<p class="subtitle">
-    Administration Specialist • Full Stack Developer
-</p>
+        <p class="subtitle">
+            Administration Specialist • Full Stack Developer
+        </p>
 
-<p class="hero-text">
+        <p>
+            Information Technology graduate specializing in software development,
+            enterprise systems, SQL development, business process automation,
+            system integration, and technical support.
+        </p>
 
-Information Technology graduate currently working at EDS Manufacturing, Inc.
-with experience in software development, system integration,
-database management, troubleshooting, documentation, business
-process automation and enterprise application development.
+        <div class="hero-buttons">
 
-</p>
+            <a href="#projects" class="btn">
+                View Projects
+            </a>
 
-<a href="#projects" class="btn">
-View Projects
-</a>
+            <a href="LOYOLALEANNEFRANCE_CV (3).pdf"
+               class="btn btn-outline"
+               target="_blank">
+                Download CV
+            </a>
 
-<a href="LOYOLALEANNEFRANCE_CV (3).pdf"
-class="btn">
-Download CV
-</a>
+        </div>
 
-</div>
+    </div>
 
 </section>
 
 <section id="about">
 
-<h2>Professional Summary</h2>
+    <h2>Professional Summary</h2>
 
-<div class="card">
+    <div class="card">
 
-Information Technology graduate with professional experience
-in software development, database management, technical support,
-system integration, SQL development, application troubleshooting,
-documentation and workflow automation.
+        <p>
+            Information Technology graduate currently working at EDS Manufacturing, Inc.
+            with professional experience in software development, SQL development,
+            application troubleshooting, documentation, system integration,
+            database management and workflow automation.
+        </p>
 
-Currently serving as Junior Programmer / Administration Specialist
-at EDS Manufacturing, Inc.
-
-</div>
+    </div>
 
 </section>
 
 <section id="skills">
 
-<h2>Technical Skills</h2>
+    <h2>Technical Skills</h2>
 
-<div class="skills">
+    <div class="skills">
 
-<span>Laravel 13</span>
-<span>PHP</span>
-<span>React.js</span>
-<span>CodeIgniter 4</span>
-<span>ASP.NET MVC</span>
-<span>VB.NET</span>
+        <span>Laravel 13</span>
+        <span>PHP</span>
+        <span>CodeIgniter 4</span>
+        <span>React JS</span>
+        <span>ASP.NET MVC</span>
+        <span>VB.NET</span>
+        <span>JavaScript</span>
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>Python</span>
+        <span>C#</span>
+        <span>C++</span>
+        <span>SQL Server</span>
+        <span>Microsoft Access</span>
+        <span>Bootstrap</span>
+        <span>Git</span>
+        <span>GitHub</span>
+        <span>IBM AS400</span>
 
-<span>JavaScript</span>
-<span>HTML5</span>
-<span>CSS3</span>
-
-<span>Python</span>
-<span>C#</span>
-<span>C++</span>
-
-<span>SQL Server</span>
-<span>Microsoft Access</span>
-
-<span>Git</span>
-<span>GitHub</span>
-
-<span>IBM AS400</span>
-<span>Bootstrap</span>
-
-</div>
-
-</section>
-
-<section>
-
-<h2>Core Competencies</h2>
-
-<div class="skills">
-
-<span>Software Development</span>
-<span>System Analysis</span>
-<span>Database Management</span>
-<span>SQL Development</span>
-<span>Business Process Automation</span>
-<span>Application Troubleshooting</span>
-<span>System Integration</span>
-<span>Technical Support</span>
-<span>Documentation</span>
-<span>Debugging</span>
-
-</div>
+    </div>
 
 </section>
 
 <section id="projects">
 
-<h2>Featured Projects</h2>
+    <h2>Featured Projects</h2>
 
-<div class="project-grid">
+    <div class="project-grid">
 
-<div class="project">
-<h3>ETDS</h3>
-<p>Employee Ticket Distribution System</p>
-<button onclick="openModal('etds')">
-View Details
-</button>
-</div>
+        <div class="project-card">
+            <h3>ETDS</h3>
+            <p>Employee Ticket Distribution System</p>
+            <button onclick="openModal('etds')">
+                View Details
+            </button>
+        </div>
 
-<div class="project">
-<h3>EDPS</h3>
-<p>Employee Data Processing System</p>
-<button onclick="openModal('epds')">
-View Details
-</button>
-</div>
+        <div class="project-card">
+            <h3>EDPS</h3>
+            <p>Employee Data Processing System</p>
+            <button onclick="openModal('edps')">
+                View Details
+            </button>
+        </div>
 
-<div class="project">
-<h3>MIS-WIA</h3>
-<p>MIS Work Instructions Archive</p>
-<button onclick="openModal('miswia')">
-View Details
-</button>
-</div>
+        <div class="project-card">
+            <h3>MIS-WIA</h3>
+            <p>MIS Work Instructions Archive</p>
+            <button onclick="openModal('miswia')">
+                View Details
+            </button>
+        </div>
 
-<div class="project">
-<h3>LBMS</h3>
-<p>Line Barcode Monitoring System</p>
-<button onclick="openModal('lbms')">
-View Details
-</button>
-</div>
+        <div class="project-card">
+            <h3>LBMS</h3>
+            <p>Line Barcode Monitoring System</p>
+            <button onclick="openModal('lbms')">
+                View Details
+            </button>
+        </div>
 
-<div class="project">
-<h3>OARS</h3>
-<p>Overtime Analysis Report System</p>
-<button onclick="openModal('oars')">
-View Details
-</button>
-</div>
-
-<div class="project">
-<h3>EAMS</h3>
-<p>Employee Attendance Monitoring System</p>
-<button onclick="openModal('eams')">
-View Details
-</button>
-</div>
-
-</div>
+    </div>
 
 </section>
 
 <section id="experience">
 
-<h2>Professional Experience</h2>
+    <h2>Professional Experience</h2>
 
-<div class="timeline">
+    <div class="card">
 
-<div class="timeline-item card">
-<h3>EDS Manufacturing, Inc.</h3>
+        <h3>EDS Manufacturing, Inc.</h3>
 
-<p>
-Junior Programmer / Administration Specialist
-<br>
-January 2025 - Present
-</p>
+        <p>
+            Junior Programmer / Administration Specialist
+        </p>
 
-<ul>
-<li>Software Development</li>
-<li>Database Management</li>
-<li>Technical Support</li>
-<li>Application Troubleshooting</li>
-<li>System Testing</li>
-<li>SQL Development</li>
-<li>Technical Documentation</li>
-<li>Process Automation</li>
-</ul>
+        <ul>
+            <li>Application Development</li>
+            <li>SQL Development</li>
+            <li>Technical Support</li>
+            <li>System Testing</li>
+            <li>Database Management</li>
+        </ul>
 
-</div>
+    </div>
 
-<div class="timeline-item card">
+    <div class="card">
 
-<h3>Zamperla Asia Pacific Inc.</h3>
+        <h3>Zamperla Asia Pacific Inc.</h3>
 
-<p>
-System Administration Assistant Intern
-<br>
-March 2024 - May 2024
-</p>
+        <p>
+            System Administration Assistant Intern
+        </p>
 
-</div>
-
-</div>
+    </div>
 
 </section>
 
 <section id="education">
 
-<h2>Education</h2>
+    <h2>Education</h2>
 
-<div class="card">
+    <div class="card">
 
-<h3>
-Bachelor of Science in Information Technology
-</h3>
+        <h3>
+            Bachelor of Science in Information Technology
+        </h3>
 
-<p>
-Cavite State University - Silang Campus
-<br>
-2020 - 2024
-</p>
+        <p>
+            Cavite State University - Silang Campus
+        </p>
 
-</div>
-
-<div class="card">
-
-<h3>
-Facial Recognition Management System
-</h3>
-
-<p>
-Capstone Project
-<br>
-Lead Developer / Programmer
-</p>
-
-<p>
-Python • OpenCV • Authentication • Encryption • Attendance Verification
-</p>
-
-</div>
+    </div>
 
 </section>
 
-<section id="contact" class="contact">
+<section id="contact">
 
-<h2>Contact</h2>
+    <h2>Contact</h2>
 
-<p>📍 Silang, Cavite, Philippines</p>
-<p>📧 loyola.leannefrance2302@gmail.com</p>
-<p>📱 +63 921-858-2427</p>
+    <div class="card">
+
+        <p>📧 loyola.leannefrance2302@gmail.com</p>
+        <p>📱 +63 921-858-2427</p>
+        <p>📍 Silang, Cavite, Philippines</p>
+
+    </div>
 
 </section>
 
-<!-- ETDS MODAL -->
+<footer>
 
-<div class="modal" id="etds">
+    <h3>LEANNE FRANCE P. LOYOLA</h3>
+
+    <p>
+        Administration Specialist • Full Stack Developer
+    </p>
+
+</footer>
+
+<div id="overlay" onclick="toggleMenu()"></div>
+
+<div id="etds" class="modal">
 <div class="modal-content">
-
-<span class="close"
-onclick="closeModal('etds')">&times;</span>
-
+<span class="close" onclick="closeModal('etds')">×</span>
 <h2>Employee Ticket Distribution System</h2>
-
-<p>
-Laravel + SQL Server
-</p>
-
-<hr><br>
-
-<h3>System Preview</h3>
-
-<p>
-Add screenshots:
-images/projects/etds/
-</p>
-
-<br>
-
-<h3>Documentation</h3>
-
-<a href="pdfs/ETDS.pdf" target="_blank">
-Open PDF Documentation
-</a>
-
+<p>Laravel + SQL Server</p>
+<p>Add screenshots and PDF documentation here.</p>
 </div>
 </div>
 
-<div class="footer">
-
-<h3>LEANNE FRANCE P. LOYOLA</h3>
-
-<p>
-Junior Programmer • Administration Specialist
-</p>
-
-<p>
-Built using GitHub Pages
-</p>
-
+<div id="edps" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('edps')">×</span>
+<h2>Employee Data Processing System</h2>
+<p>VB.NET + SQL Server + AS400</p>
+</div>
 </div>
 
-<script>
+<div id="miswia" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('miswia')">×</span>
+<h2>MIS-WIA</h2>
+<p>Document Management System</p>
+</div>
+</div>
 
-function openModal(id){
-document.getElementById(id).style.display='block';
-}
+<div id="lbms" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('lbms')">×</span>
+<h2>Line Barcode Monitoring System</h2>
+<p>CodeIgniter 4 + AS400</p>
+</div>
+</div>
 
-function closeModal(id){
-document.getElementById(id).style.display='none';
-}
-
-window.onclick=function(event){
-
-document.querySelectorAll('.modal').forEach(
-function(modal){
-
-if(event.target===modal){
-
-modal.style.display='none';
-
-}
-
-});
-
-}
-
-</script>
+<script src="script.js"></script>
 
 </body>
 </html>
