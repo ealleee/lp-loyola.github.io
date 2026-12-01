@@ -1,11 +1,15 @@
 <!DOCTYPE html>
-<html lang='en'>
+<html lang="en">
 <head>
-<meta charset='UTF-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1.0'>
-<title>Leanne France Loyola | Portfolio</title>
-<link href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap' rel='stylesheet'>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Leanne France P. Loyola | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
+
 *{
     margin:0;
     padding:0;
@@ -22,21 +26,49 @@ body{
     color:#2d1b2e;
 }
 
-section{
-    padding:90px 10%;
+.navbar{
+    position:fixed;
+    width:100%;
+    top:0;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(10px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 10%;
+    z-index:1000;
+    box-shadow:0 2px 15px rgba(0,0,0,.08);
+}
+
+.logo{
+    font-weight:800;
+    color:#be185d;
+}
+
+.navbar ul{
+    display:flex;
+    gap:20px;
+    list-style:none;
+}
+
+.navbar a{
+    text-decoration:none;
+    color:#444;
+    font-weight:600;
 }
 
 .hero{
     min-height:100vh;
+    padding:120px 10%;
     display:flex;
     align-items:center;
     justify-content:center;
     text-align:center;
     background:linear-gradient(
-        135deg,
-        #fdf2f8 0%,
-        #fbcfe8 50%,
-        #ec4899 100%
+    135deg,
+    #fff7fb,
+    #fce7f3,
+    #f9a8d4
     );
 }
 
@@ -44,9 +76,8 @@ section{
     max-width:900px;
 }
 
-h1{
+.hero h1{
     font-size:4rem;
-    font-weight:800;
     margin-bottom:20px;
 }
 
@@ -56,45 +87,47 @@ h1{
 
 .subtitle{
     font-size:1.4rem;
-    color:#6b214f;
     margin-bottom:20px;
+    color:#6b214f;
 }
 
-.hero p{
-    line-height:1.7;
+.hero-text{
+    line-height:1.8;
+    font-size:1.1rem;
 }
 
 .btn{
     display:inline-block;
     margin-top:30px;
-    padding:15px 35px;
-    background:#be185d;
-    color:#fff;
-    text-decoration:none;
+    padding:14px 28px;
     border-radius:50px;
+    text-decoration:none;
+    color:white;
+    background:#db2777;
+    margin-right:10px;
     font-weight:600;
-    transition:.3s;
 }
 
 .btn:hover{
-    background:#9d174d;
-    transform:translateY(-3px);
+    background:#be185d;
+}
+
+section{
+    padding:90px 10%;
 }
 
 h2{
     color:#be185d;
-    margin-bottom:20px;
+    margin-bottom:30px;
     font-size:2rem;
 }
 
-.card,
-.project{
-    background:#ffffff;
+.card{
+    background:white;
     border-radius:20px;
     padding:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
     margin-bottom:20px;
-    box-shadow:
-    0 10px 30px rgba(0,0,0,.08);
 }
 
 .skills{
@@ -106,13 +139,72 @@ h2{
 .skills span{
     background:#fbcfe8;
     color:#9d174d;
-    padding:10px 18px;
-    border-radius:50px;
+    padding:10px 16px;
+    border-radius:40px;
     font-weight:600;
+}
+
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.project{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
 }
 
 .project h3{
     color:#be185d;
+}
+
+.project button{
+    margin-top:15px;
+    border:none;
+    padding:12px 20px;
+    background:#db2777;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    z-index:2000;
+    overflow:auto;
+    padding:30px;
+}
+
+.modal-content{
+    background:white;
+    max-width:900px;
+    margin:auto;
+    border-radius:20px;
+    padding:30px;
+}
+
+.close{
+    float:right;
+    font-size:30px;
+    cursor:pointer;
+}
+
+.timeline{
+    border-left:4px solid #ec4899;
+    padding-left:25px;
+}
+
+.timeline-item{
+    margin-bottom:30px;
+}
+
+.contact p{
     margin-bottom:10px;
 }
 
@@ -123,88 +215,374 @@ h2{
     color:white;
 }
 
-.contact p{
-    margin-bottom:10px;
-}
-
-.timeline{
-    border-left:4px solid #ec4899;
-    padding-left:25px;
-}
-
-.timeline div{
-    margin-bottom:25px;
-}
-
-.timeline h3{
-    color:#be185d;
-}
-
 @media(max-width:768px){
 
-    h1{
-        font-size:2.5rem;
-    }
+.hero h1{
+    font-size:2.5rem;
+}
 
-    section{
-        padding:70px 7%;
-    }
+.navbar{
+    flex-direction:column;
+    gap:10px;
+}
 
-    .subtitle{
-        font-size:1.1rem;
-    }
+.navbar ul{
+    flex-wrap:wrap;
+    justify-content:center;
+}
 
 }
+
 </style>
 </head>
+
 <body>
-<section class='hero'>
-<div>
-<h1>Hi, I'm <span class='accent'>Leanne France Loyola</span></h1>
-<p class='subtitle'>Administration Specialist • Full Stack Developer</p>
-<p>I build business applications using Laravel, PHP, SQL Server, VB.NET, CodeIgniter, and modern web technologies.</p>
-<a class='btn' href='#projects'>View Projects</a>
+
+<nav class="navbar">
+<div class="logo">LP Loyola</div>
+
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>
+Leanne France
+<span class="accent">Pasco Loyola</span>
+</h1>
+
+<p class="subtitle">
+Junior Programmer • Administration Specialist • Full Stack Developer
+</p>
+
+<p class="hero-text">
+
+Information Technology graduate currently working at EDS Manufacturing, Inc.
+with experience in software development, system integration,
+database management, troubleshooting, documentation, business
+process automation and enterprise application development.
+
+</p>
+
+<a href="#projects" class="btn">
+View Projects
+</a>
+
+<a href="LOYOLALEANNEFRANCE_CV (3).pdf"
+class="btn">
+Download CV
+</a>
+
 </div>
+
 </section>
-<section>
-<h2>About Me</h2><br>
-<p>Information Technology graduate currently working at EDS Manufacturing, Inc. Experienced in software development, database management, system integration, technical support, reporting systems, inventory systems, and business process automation.</p>
-</section>
-<section>
-<h2>Tech Stack</h2><br>
-<div class='skills'>
-<span>Laravel 13</span><span>PHP</span><span>SQL Server</span><span>VB.NET</span><span>CodeIgniter 4</span><span>React</span><span>JavaScript</span><span>GitHub</span><span>Microsoft Access</span><span>AS400 IBM i</span>
+
+<section id="about">
+
+<h2>Professional Summary</h2>
+
+<div class="card">
+
+Information Technology graduate with professional experience
+in software development, database management, technical support,
+system integration, SQL development, application troubleshooting,
+documentation and workflow automation.
+
+Currently serving as Junior Programmer / Administration Specialist
+at EDS Manufacturing, Inc.
+
 </div>
+
 </section>
-<section id='projects'>
-<h2>Featured Projects</h2><br>
-<div class='project'><h3>Employee Ticket Distribution System (ETDS)</h3><p>Web-based ticket distribution and monitoring system with employee ID scanning, ticket verification, claiming, reporting, and monitoring.</p></div>
-<div class='project'><h3>MIS Work Instructions Archives</h3><p>Laravel and SQL Server application for managing internal work instructions and technical procedures.</p></div>
-<div class='project'><h3>Employee Data Processing System (EDPS)</h3><p>VB.NET application integrated with SQL Server and AS400 for employee validation and processing.</p></div>
-<div class='project'><h3>Line Barcode Monitoring System</h3><p>CodeIgniter 4 MVC application integrated with AS400 for production monitoring and transaction inquiry.</p></div>
+
+<section id="skills">
+
+<h2>Technical Skills</h2>
+
+<div class="skills">
+
+<span>Laravel 13</span>
+<span>PHP</span>
+<span>React.js</span>
+<span>CodeIgniter 4</span>
+<span>ASP.NET MVC</span>
+<span>VB.NET</span>
+
+<span>JavaScript</span>
+<span>HTML5</span>
+<span>CSS3</span>
+
+<span>Python</span>
+<span>C#</span>
+<span>C++</span>
+
+<span>SQL Server</span>
+<span>Microsoft Access</span>
+
+<span>Git</span>
+<span>GitHub</span>
+
+<span>IBM AS400</span>
+<span>Bootstrap</span>
+
+</div>
+
 </section>
+
 <section>
-<h2>Experience</h2><br>
-<div class='card'>
+
+<h2>Core Competencies</h2>
+
+<div class="skills">
+
+<span>Software Development</span>
+<span>System Analysis</span>
+<span>Database Management</span>
+<span>SQL Development</span>
+<span>Business Process Automation</span>
+<span>Application Troubleshooting</span>
+<span>System Integration</span>
+<span>Technical Support</span>
+<span>Documentation</span>
+<span>Debugging</span>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<h2>Featured Projects</h2>
+
+<div class="project-grid">
+
+<div class="project">
+<h3>ETDS</h3>
+<p>Employee Ticket Distribution System</p>
+<button onclick="openModal('etds')">
+View Details
+</button>
+</div>
+
+<div class="project">
+<h3>EPDS</h3>
+<p>Employee Prize Distribution System</p>
+<button onclick="openModal('epds')">
+View Details
+</button>
+</div>
+
+<div class="project">
+<h3>MIS-WIA</h3>
+<p>MIS Work Instructions Archive</p>
+<button onclick="openModal('miswia')">
+View Details
+</button>
+</div>
+
+<div class="project">
+<h3>LBMS</h3>
+<p>Line Barcode Monitoring System</p>
+<button onclick="openModal('lbms')">
+View Details
+</button>
+</div>
+
+<div class="project">
+<h3>OARS</h3>
+<p>Overtime Analysis Report System</p>
+<button onclick="openModal('oars')">
+View Details
+</button>
+</div>
+
+<div class="project">
+<h3>EAMS</h3>
+<p>Employee Attendance Monitoring System</p>
+<button onclick="openModal('eams')">
+View Details
+</button>
+</div>
+
+</div>
+
+</section>
+
+<section id="experience">
+
+<h2>Professional Experience</h2>
+
+<div class="timeline">
+
+<div class="timeline-item card">
 <h3>EDS Manufacturing, Inc.</h3>
-<p>Junior Programmer / Administration Specialist (2025 - Present)</p>
+
+<p>
+Junior Programmer / Administration Specialist
+<br>
+January 2025 - Present
+</p>
+
+<ul>
+<li>Software Development</li>
+<li>Database Management</li>
+<li>Technical Support</li>
+<li>Application Troubleshooting</li>
+<li>System Testing</li>
+<li>SQL Development</li>
+<li>Technical Documentation</li>
+<li>Process Automation</li>
+</ul>
+
 </div>
-</section>
-<section>
-<h2>Education</h2><br>
-<div class='card'>
-<h3>Bachelor of Science in Information Technology</h3>
-<p>Cavite State University - Silang Campus (2020-2024)</p>
+
+<div class="timeline-item card">
+
+<h3>Zamperla Asia Pacific Inc.</h3>
+
+<p>
+System Administration Assistant Intern
+<br>
+March 2024 - May 2024
+</p>
+
 </div>
+
+</div>
+
 </section>
-<section>
-<h2>Contact</h2><br>
+
+<section id="education">
+
+<h2>Education</h2>
+
+<div class="card">
+
+<h3>
+Bachelor of Science in Information Technology
+</h3>
+
+<p>
+Cavite State University - Silang Campus
+<br>
+2020 - 2024
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+Facial Recognition Management System
+</h3>
+
+<p>
+Capstone Project
+<br>
+Lead Developer / Programmer
+</p>
+
+<p>
+Python • OpenCV • Authentication • Encryption • Attendance Verification
+</p>
+
+</div>
+
+</section>
+
+<section id="contact" class="contact">
+
+<h2>Contact</h2>
+
 <p>📍 Silang, Cavite, Philippines</p>
 <p>📧 loyola.leannefrance2302@gmail.com</p>
 <p>📱 +63 921-858-2427</p>
+
 </section>
-<div class='footer'>
-<p>© 2026 LEANNE FRANCE P. LOYOLA</p>
+
+<!-- ETDS MODAL -->
+
+<div class="modal" id="etds">
+<div class="modal-content">
+
+<span class="close"
+onclick="closeModal('etds')">&times;</span>
+
+<h2>Employee Ticket Distribution System</h2>
+
+<p>
+Laravel + SQL Server
+</p>
+
+<hr><br>
+
+<h3>System Preview</h3>
+
+<p>
+Add screenshots:
+images/projects/etds/
+</p>
+
+<br>
+
+<h3>Documentation</h3>
+
+<a href="pdfs/ETDS.pdf" target="_blank">
+Open PDF Documentation
+</a>
+
 </div>
+</div>
+
+<div class="footer">
+
+<h3>LEANNE FRANCE P. LOYOLA</h3>
+
+<p>
+Junior Programmer • Administration Specialist
+</p>
+
+<p>
+Built using GitHub Pages
+</p>
+
+</div>
+
+<script>
+
+function openModal(id){
+document.getElementById(id).style.display='block';
+}
+
+function closeModal(id){
+document.getElementById(id).style.display='none';
+}
+
+window.onclick=function(event){
+
+document.querySelectorAll('.modal').forEach(
+function(modal){
+
+if(event.target===modal){
+
+modal.style.display='none';
+
+}
+
+});
+
+}
+
+</script>
+
 </body>
 </html>
